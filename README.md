@@ -75,7 +75,7 @@ The benefits of having a server over having the clients poll the data sources di
 
 ## Server
 
-The Python server is a lightweight data aggregator written in Python 3.14, managed with [uv] and packaged as a [Docker][docker] image for deployment. Its runtime dependencies are minimal: `paho-mqtt` for broker communication, `requests` for HTTP calls to external APIs, `schedule` for periodic refresh, `icalendar` and `recurring-ical-events` for parsing recycling calendars, and `python-dateutil` for date arithmetic.
+The Python server is a lightweight data aggregator written in Python 3.15, managed with [uv] and packaged as a [Docker][docker] image for deployment. Its runtime dependencies are minimal: `paho-mqtt` for broker communication, `requests` for HTTP calls to external APIs, `schedule` for periodic refresh, `icalendar` and `recurring-ical-events` for parsing recycling calendars, and `python-dateutil` for date arithmetic.
 
 Each data source (bus times, weather, recycling, presence) is implemented as a `DataSource` subclass with three responsibilities: fetching raw data from its upstream API, formatting it into the JSON structure the device expects, and declaring how often it should refresh. On startup every source fetches immediately and then the schedule library fires subsequent updates on a background thread — every minute for buses and presence, every 15 minutes for weather, and once daily at midnight for recycling.  Fetched data is cached in memory so that re-publishing on reconnect doesn't require a fresh API call.
 

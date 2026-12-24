@@ -29,8 +29,8 @@ then
 fi
 
 # Show dependency versions
-debug `uv run python --version`
+debug `uv run --no-dev python --version`
 
 # Run now
 cd /app
-uv run python -m dashboard
+uv run --no-dev python -m dashboard

@@ -1,13 +1,11 @@
-FROM alpine:edge
+FROM python:3.15-alpine
 
-# Install python and uv
-# Use the Python installed UV for compatibility reasons
-RUN apk add --no-cache python3 py3-pip
-RUN pip install uv --break-system-packages
+# Install uv
+RUN pip install --no-cache-dir uv
 WORKDIR /app
 
 # Install dependencies from lockfile
-COPY pyproject.toml uv.lock /app/
+COPY pyproject.toml uv.lock .python-version /app/
 RUN uv sync --frozen --no-dev
 
 # Copy the app files
